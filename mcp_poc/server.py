@@ -19,7 +19,7 @@ def consultar_saldo() -> Saldo:
     """
 
     return Saldo(
-        saldo_centavos=435419,
+        saldo_centavos=435000,
         moeda="BRL",
     )
 
