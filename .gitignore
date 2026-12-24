@@ -225,3 +225,17 @@ __marimo__/
 
 pierre/
 /docs/
+
+# Local configuration and private data
+.env.*
+!/.env.example
+/secrets/
+/data/
+/bronze/
+/extracts/
+/extratos/
+/backups/
+*.ofx
+*.qfx
+*.pem
+*.key
