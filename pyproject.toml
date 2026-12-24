@@ -1,0 +1,23 @@
+[project]
+name = "finpilot"
+version = "0.1.0"
+description = "Personal finance assistant powered by data engineering, automation and artificial intelligence."
+readme = "README.md"
+authors = [
+    { name = "Gui-Amaral2003", email = "92893121+Gui-Amaral2003@users.noreply.github.com" }
+]
+requires-python = ">=3.14,<3.15"
+dependencies = []
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9,<10",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"
