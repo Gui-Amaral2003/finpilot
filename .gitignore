@@ -223,5 +223,19 @@ __marimo__/
 .streamlit/secrets.toml
 
 
-pierre/
+/pierre/
 /docs/
+
+# Local configuration and private data
+.env.*
+!/.env.example
+/secrets/
+/data/
+/bronze/
+/extracts/
+/extratos/
+/backups/
+*.ofx
+*.qfx
+*.pem
+*.key
