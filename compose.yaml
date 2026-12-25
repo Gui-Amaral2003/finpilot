@@ -1,0 +1,24 @@
+services:
+  postgres:
+    image: postgres:18
+
+    environment:
+      POSTGRES_DB: finpilot
+      POSTGRES_USER: finpilot
+      POSTGRES_PASSWORD: ${FINPILOT_DB_PASSWORD:?Database password is required}
+
+    ports:
+      - "127.0.0.1:${FINPILOT_DB_PORT:-5432}:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql
+
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "finpilot", "-d", "finpilot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  postgres_data:
