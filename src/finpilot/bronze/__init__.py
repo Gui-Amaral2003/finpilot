@@ -1,0 +1,1 @@
+"""Operações compartilhadas da Bronze."""
