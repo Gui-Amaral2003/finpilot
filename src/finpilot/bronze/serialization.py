@@ -45,7 +45,8 @@ def serialize_payload(payload: dict[str, object]) -> bytes:
                 use_decimal=True,
                 allow_nan=False,
                 sort_keys=True,
-                ensure_ascii=False,
+                # Um emoji cortado na origem (surrogate isolado) não existe em UTF-8.
+                ensure_ascii=True,
                 separators=(",", ":"),
             )
         return text.encode("utf-8")

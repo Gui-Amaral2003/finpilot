@@ -20,10 +20,10 @@ def test_v1_reference_bytes_and_digest() -> None:
     )
 
 
-def test_recursive_order_utf8_and_spaces() -> None:
+def test_recursive_order_ascii_and_spaces() -> None:
     first = serialize_payload({"z": [{"b": " São  Paulo ", "a": True}], "a": None})
     second = serialize_payload({"a": None, "z": [{"a": True, "b": " São  Paulo "}]})
-    assert first == second == '{"a":null,"z":[{"a":true,"b":" São  Paulo "}]}'.encode()
+    assert first == second == rb'{"a":null,"z":[{"a":true,"b":" S\u00e3o  Paulo "}]}'
 
 
 def test_order_and_multiplicity() -> None:
@@ -60,13 +60,23 @@ def test_decimal_roundtrip(literal: str) -> None:
         b"bytes",
         {1: "x"},
         {"x"},
-        "private_marker\ud800",
     ],
 )
 def test_reject_unsupported_values_without_leaking_input(bad: object) -> None:
     with pytest.raises(ValueError, match="^Invalid Bronze payload$") as exc:
         serialize_payload({"data": [{"amount": bad}]})
     assert exc.value.__context__ is None
+
+
+def test_truncated_emoji_keeps_batch() -> None:
+    source = (
+        rb'{"data":[{"description":"PIX \ud83d","id":"a"},'
+        rb'{"description":"S\u00e3o \ud83d\ude00","id":"b"}],"success":true}'
+    )
+    minimized = minimize_transactions_response(json.loads(source))
+    encoded = serialize_payload(minimized)
+    assert encoded == source
+    assert json.loads(encoded) == minimized
 
 
 def test_cycle_and_shared_reference() -> None:
