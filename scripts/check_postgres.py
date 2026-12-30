@@ -4,8 +4,7 @@ from pydantic import ValidationError
 from sqlalchemy import Connection, text
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 
-from finpilot.adapters.postgres.engine import create_local_engine
-from finpilot.config import Settings
+from finpilot.adapters.postgres.engine import create_admin_engine
 
 
 def check_transactions(connection: Connection) -> None:
@@ -43,11 +42,7 @@ def check_transactions(connection: Connection) -> None:
 
 def main() -> int:
     try:
-        settings = Settings()
-        # O usuário do Compose é usado somente neste diagnóstico administrativo.
-        engine = create_local_engine(
-            username="finpilot", password=settings.db_password, port=settings.db_port
-        )
+        engine = create_admin_engine()
         try:
             with engine.connect() as connection:
                 check_transactions(connection)
